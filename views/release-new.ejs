@@ -1,1 +1,12 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yeni yayın — Audio Rise</title><link rel="stylesheet" href="/app.css"></head><body><nav class="nav"><a class="brand" href="/">AUDIO<span>RISE</span></a><a href="/dashboard">← Panele dön</a></nav><main class="auth wide"><div class="eyebrow">RELEASE SUBMISSION</div><h1>Yeni yayın oluştur</h1><p class="muted">Yayın bilgilerini doldur. Ses ve kapak dosyalarının kalıcı yüklemesi R2 yapılandırıldıktan sonra açılacak.</p><% if(flash){ %><div class="alert <%= flash.type %>"><%= flash.message %></div><% } %><form method="post" action="/releases"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><div class="formgrid"><label>Yayın adı<input name="title" required maxlength="200"></label><label>Birincil sanatçı<input name="primary_artist" required maxlength="160" value="<%= user.artist_name %>"></label><label>Yayın türü<select name="release_type"><option value="single">Single</option><option value="ep">EP</option><option value="album">Album</option><option value="compilation">Compilation</option></select></label><label>Tür / Genre<input name="genre" maxlength="100" placeholder="Trap, Pop, Rap..."></label><label>Dil<input name="language" maxlength="80" placeholder="Turkish"></label><label>Yayın tarihi<input type="date" name="release_date"></label></div><label class="check"><input type="checkbox" name="explicit_content"> Açık içerik (Explicit)</label><button class="btn full" type="submit">İncelemeye gönder</button></form></main></body></html>
+<%- include('layout', {title:'Yeni yayın', body: `
+<section class="card" style="max-width:700px"><h1>Yeni yayın başvurusu</h1><p class="muted">Bu form yayın bilgilerini incelemeye gönderir. Ses ve kapak dosyası depolaması ayrıca yapılandırılmalıdır.</p>
+<form method="post" action="/releases"><input type="hidden" name="_csrf" value="${csrfToken}">
+<label>Yayın adı</label><input name="title" required>
+<label>Birincil sanatçı</label><input name="primary_artist" required>
+<label>Yayın türü</label><select name="release_type"><option value="single">Single</option><option value="ep">EP</option><option value="album">Albüm</option><option value="compilation">Compilation</option></select>
+<label>Tür</label><input name="genre">
+<label>Dil</label><input name="language">
+<label>Yayın tarihi</label><input type="date" name="release_date">
+<label><input style="width:auto" type="checkbox" name="explicit_content"> Açık içerik</label>
+<button type="submit">İncelemeye gönder</button></form></section>
+`}) %>

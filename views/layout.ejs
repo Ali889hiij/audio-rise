@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title || 'Audio Rise' %></title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b0b0f;color:#f4f4f5;font:15px/1.55 Arial,sans-serif}
+    a{color:#b8a4ff;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1100px;margin:auto;padding:24px}
+    header{border-bottom:1px solid #292932;background:#111116}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-size:22px;font-weight:800;color:#fff}.links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .card{background:#15151c;border:1px solid #30303a;border-radius:14px;padding:22px;margin:18px 0}
+    h1,h2,h3{line-height:1.2}h1{font-size:34px}label{display:block;margin:12px 0 6px;color:#c8c8d0}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #3a3a46;border-radius:8px;background:#0d0d12;color:#fff}
+    button,.btn{display:inline-block;border:0;border-radius:8px;padding:11px 16px;background:#8b5cf6;color:#fff;font-weight:700;cursor:pointer}
+    .muted{color:#a1a1aa}.alert{padding:12px;border-radius:8px;background:#242432;margin:14px 0}.success{border:1px solid #26734d}.error{border:1px solid #8b3434}
+    table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid #333}footer{color:#777;padding:30px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.pill{padding:4px 9px;border-radius:20px;background:#29243a}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">AUDIO RISE</a><nav class="links">
+<a href="/">Ana Sayfa</a><a href="/dashboard">Panel</a><a href="/releases/new">Yayın gönder</a>
+<% if (user) { %><span class="muted"><%= user.artist_name || user.email %></span><form method="post" action="/logout" style="display:inline"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit">Çıkış</button></form><% } else { %><a href="/login">Giriş</a><a href="/register">Kayıt ol</a><% } %>
+</nav></div></header>
+<main class="wrap">
+<% if (flash) { %><div class="alert <%= flash.type === 'success' ? 'success' : 'error' %>"><%= flash.message %></div><% } %>
+<%- body %>
+</main><footer class="wrap">© <%= new Date().getFullYear() %> Audio Rise · Bağımsız müzik dağıtım platformu</footer>
+</body></html>
